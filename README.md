@@ -102,6 +102,13 @@ python app.py
 
 The service runs at [http://127.0.0.1:5000](http://127.0.0.1:5000). Open `/` or `/test` in a browser to check its status. Leave this Terminal window running while you test the API.
 
+To check the status from another Terminal window:
+
+```bash
+curl http://127.0.0.1:5000/
+curl http://127.0.0.1:5000/test
+```
+
 ### Test addition with GET
 
 In another Terminal window, run:
@@ -127,3 +134,11 @@ curl -X POST http://127.0.0.1:5000/add \
 ```
 
 This returns the same JSON response as the GET request. Press **Control + C** in the window running Flask to stop the service.
+
+### Test invalid input
+
+The service should reject invalid numbers with HTTP status `400` and a JSON error:
+
+```bash
+curl -i "http://127.0.0.1:5000/add?num1=not-a-number&num2=20"
+```
