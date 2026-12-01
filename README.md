@@ -1,6 +1,6 @@
 # CSC 20 Calculator Assignments
 
-This repository contains the two iterations of a calculator assignment for CSC 20.
+This repository contains three iterations of a calculator assignment for CSC 20.
 
 ## Iteration 1: Java calculator
 
@@ -73,4 +73,57 @@ On macOS systems where `python3` does not include Tkinter, try:
 
 Enter two integers, select an operation from the dropdown, and click **Calculate**.
 
-## (Work In Progress) - Create an Application that Add two numbers with Python and Flask Webservices API-JSON -Microservice
+## Iteration 3: Python Flask JSON microservice
+
+This iteration implements the Flask web-service assignment. It accepts two numbers, adds them, and returns the inputs and sum as JSON. It does not include a calculator webpage or additional arithmetic operations.
+
+The service provides these routes:
+
+| Route | Method | Purpose |
+| --- | --- | --- |
+| `/` | GET | Confirm that the Flask microservice is running |
+| `/test` | GET | Confirm that the API is ready |
+| `/add` | GET | Add `num1` and `num2` from URL query parameters |
+| `/add` | POST | Add `num1` and `num2` from a JSON request body |
+
+If either number is missing or cannot be converted to a number, `/add` returns a JSON error with HTTP status `400`. Unexpected server errors return a JSON error with HTTP status `500`.
+
+### Install Flask and run the service
+
+Open Terminal at the repository root and run:
+
+```bash
+cd "CSC-20 Addition of Two Numbers Python"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
+
+The service runs at [http://127.0.0.1:5000](http://127.0.0.1:5000). Open `/` or `/test` in a browser to check its status. Leave this Terminal window running while you test the API.
+
+### Test addition with GET
+
+In another Terminal window, run:
+
+```bash
+curl "http://127.0.0.1:5000/add?num1=10&num2=20"
+```
+
+The response is JSON containing both numbers and their sum:
+
+```json
+{"num1":10.0,"num2":20.0,"result":30.0}
+```
+
+### Test addition with POST
+
+Send the two numbers as JSON:
+
+```bash
+curl -X POST http://127.0.0.1:5000/add \
+  -H "Content-Type: application/json" \
+  -d '{"num1":10,"num2":20}'
+```
+
+This returns the same JSON response as the GET request. Press **Control + C** in the window running Flask to stop the service.
