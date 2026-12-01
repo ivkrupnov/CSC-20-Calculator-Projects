@@ -1,4 +1,18 @@
-"""Flask JSON microservice for Iteration 3; setup and test commands are in README.md."""
+"""Flask JSON microservice for Iteration 3.
+
+Setup and run from the repository root:
+    cd "CSC-20 Addition of Two Numbers Python"
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python app.py
+
+Test from a second Terminal window while the server is running:
+    curl http://127.0.0.1:5000/
+    curl http://127.0.0.1:5000/test
+    curl "http://127.0.0.1:5000/add?num1=10&num2=20"
+    curl -X POST http://127.0.0.1:5000/add -H "Content-Type: application/json" -d '{"num1":10,"num2":20}'
+"""
 
 from flask import Flask, jsonify, request
 
@@ -47,5 +61,5 @@ def internal_server_error(_error):
 
 
 if __name__ == "__main__":
-    # Start on localhost:5000; use the browser or curl examples in README.md to test.
+    # Start the local service at http://127.0.0.1:5000 for the tests above.
     app.run(host="127.0.0.1", port=5000, debug=True)
